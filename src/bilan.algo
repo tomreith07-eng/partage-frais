@@ -1,0 +1,83 @@
+VARIABLES
+  n EST_DU_TYPE NOMBRE
+  i EST_DU_TYPE NOMBRE
+  j EST_DU_TYPE NOMBRE
+  montant EST_DU_TYPE NOMBRE
+  avance EST_DU_TYPE LISTE
+  total EST_DU_TYPE NOMBRE
+  base EST_DU_TYPE NOMBRE
+  reste EST_DU_TYPE NOMBRE
+  part EST_DU_TYPE NOMBRE
+  solde EST_DU_TYPE LISTE
+  versement EST_DU_TYPE NOMBRE
+  nbvir EST_DU_TYPE NOMBRE
+DEBUT_ALGORITHME
+  n PREND_LA_VALEUR 0
+  TANT_QUE ((n<2) OU (n>100) OU (n!=floor(n))) FAIRE
+    DEBUT_TANT_QUE
+    AFFICHER "Nombre de personnes (entier de 2 a 100) "
+    LIRE n
+    FIN_TANT_QUE
+  total PREND_LA_VALEUR 0
+  POUR i ALLANT_DE 1 A n
+    DEBUT_POUR
+    montant PREND_LA_VALEUR -1
+    TANT_QUE ((montant<0) OU (montant>999999999) OU (montant!=floor(montant))) FAIRE
+      DEBUT_TANT_QUE
+      AFFICHER "Avance en centimes entiers de la personne "
+      AFFICHER* i
+      LIRE montant
+      FIN_TANT_QUE
+    avance[i] PREND_LA_VALEUR montant
+    total PREND_LA_VALEUR total+montant
+    FIN_POUR
+  AFFICHER "Total en centimes = "
+  AFFICHER* total
+  base PREND_LA_VALEUR floor(total/n)
+  reste PREND_LA_VALEUR total-n*base
+  POUR i ALLANT_DE 1 A n
+    DEBUT_POUR
+    part PREND_LA_VALEUR base
+    SI (i<=reste) ALORS
+      DEBUT_SI
+      part PREND_LA_VALEUR part+1
+      FIN_SI
+    solde[i] PREND_LA_VALEUR avance[i]-part
+    AFFICHER "Personne "
+    AFFICHER i
+    AFFICHER " - part = "
+    AFFICHER part
+    AFFICHER " - solde = "
+    AFFICHER* solde[i]
+    FIN_POUR
+  nbvir PREND_LA_VALEUR 0
+  j PREND_LA_VALEUR 1
+  POUR i ALLANT_DE 1 A n
+    DEBUT_POUR
+    TANT_QUE (solde[i]<0) FAIRE
+      DEBUT_TANT_QUE
+      TANT_QUE (solde[j]<=0) FAIRE
+        DEBUT_TANT_QUE
+        j PREND_LA_VALEUR j+1
+        FIN_TANT_QUE
+      versement PREND_LA_VALEUR 0-solde[i]
+      SI (versement>solde[j]) ALORS
+        DEBUT_SI
+        versement PREND_LA_VALEUR solde[j]
+        FIN_SI
+      solde[i] PREND_LA_VALEUR solde[i]+versement
+      solde[j] PREND_LA_VALEUR solde[j]-versement
+      nbvir PREND_LA_VALEUR nbvir+1
+      AFFICHER "Personne "
+      AFFICHER i
+      AFFICHER " verse "
+      AFFICHER versement
+      AFFICHER " centimes a la personne "
+      AFFICHER* j
+      FIN_TANT_QUE
+    FIN_POUR
+  SI (nbvir==0) ALORS
+    DEBUT_SI
+    AFFICHER* "Aucun remboursement."
+    FIN_SI
+FIN_ALGORITHME

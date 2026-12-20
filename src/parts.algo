@@ -1,0 +1,34 @@
+VARIABLES
+  total EST_DU_TYPE NOMBRE
+  n EST_DU_TYPE NOMBRE
+  i EST_DU_TYPE NOMBRE
+  base EST_DU_TYPE NOMBRE
+  reste EST_DU_TYPE NOMBRE
+  part EST_DU_TYPE NOMBRE
+DEBUT_ALGORITHME
+  AFFICHER "Total en centimes entiers (ex. 7840) "
+  LIRE total
+  AFFICHER "Nombre de personnes (de 2 a 100) "
+  LIRE n
+  SI ((n>=2) ET (n<=100) ET (n==floor(n)) ET (total>=0) ET (total==floor(total))) ALORS
+    DEBUT_SI
+    base PREND_LA_VALEUR floor(total/n)
+    reste PREND_LA_VALEUR total-n*base
+    POUR i ALLANT_DE 1 A n
+      DEBUT_POUR
+      part PREND_LA_VALEUR base
+      SI (i<=reste) ALORS
+        DEBUT_SI
+        part PREND_LA_VALEUR part+1
+        FIN_SI
+      AFFICHER "Personne "
+      AFFICHER i
+      AFFICHER " - part en centimes = "
+      AFFICHER* part
+      FIN_POUR
+    FIN_SI
+    SINON
+      DEBUT_SINON
+      AFFICHER* "Total ou effectif incorrect."
+      FIN_SINON
+FIN_ALGORITHME
